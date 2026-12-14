@@ -1,0 +1,41 @@
+{
+ "source": "Yahoo Finance via yfinance, auto_adjust=True (total return)",
+ "downloaded_utc": "2026-12-14 05:09:36",
+ "evaluation_start": "2020-01-01",
+ "window": [
+  "2018-11-27",
+  "2025-12-31"
+ ],
+ "files": {
+  "QQQ": {
+   "rows": 1783,
+   "first": "2018-11-27",
+   "last": "2025-12-31",
+   "sha256": "e51faa5fb44559972c49d65affa7178f24949ff0520dee40b9b945ca055c0786"
+  },
+  "IWM": {
+   "rows": 1783,
+   "first": "2018-11-27",
+   "last": "2025-12-31",
+   "sha256": "73c4b1fe3bfd7bd8939d06d56b2ee59756f27dd1e496c08a4dbd70504f41023f"
+  },
+  "DIA": {
+   "rows": 1783,
+   "first": "2018-11-27",
+   "last": "2025-12-31",
+   "sha256": "1f2b82f32bdd4dd4d0fb44d670616b4a4e35b3d0127bb096fa127e6eddec0b56"
+  },
+  "BIL": {
+   "rows": 1783,
+   "first": "2018-11-27",
+   "last": "2025-12-31",
+   "sha256": "ad14a4ff713db3e223dd4f31ab092f81f85b3e33c245fac166c32703b82ee23f"
+  },
+  "SPY": {
+   "rows": 1783,
+   "first": "2018-11-27",
+   "last": "2025-12-31",
+   "sha256": "dd426916a02d62fcb66f6236389cc5590e6d9624a4d1be582a22fcee22d3e936"
+  }
+ }
+}

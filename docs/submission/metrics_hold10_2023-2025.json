@@ -1,0 +1,229 @@
+{
+  "mode": "target_weight_portfolio",
+  "run_id": "etf-dip-h1023-hold10_2026-12-13_21-57-58",
+  "strategy": "ETF Dip time-only hold10 (BIL funded)",
+  "portfolio": "QQQ-IWM-DIA-BIL",
+  "description": "ETF dip, time-only exit: signal at the 10th holding close (entry session = day one), sell at the next open.",
+  "symbols": [
+    "DIA",
+    "IWM",
+    "QQQ"
+  ],
+  "cash_symbol": "BIL",
+  "signal_symbols": {},
+  "exposure": null,
+  "cost_bps": {
+    "DIA": 5.0,
+    "IWM": 5.0,
+    "QQQ": 5.0,
+    "BIL": 2.0
+  },
+  "band": 1.0,
+  "settlement": "gfv_aware",
+  "settlement_modes": [
+    "settled_only",
+    "gfv_aware",
+    "immediate"
+  ],
+  "settlement_rules": [
+    [
+      "1900-01-01",
+      2
+    ],
+    [
+      "2024-05-28",
+      1
+    ]
+  ],
+  "risk_free_rate": 0.05,
+  "price_basis": "as_supplied",
+  "substitutions": {},
+  "benchmark": "SPY",
+  "benchmark_cost_bps": 5.0,
+  "initial_capital": 100000.0,
+  "final_nav": 128884.17625787834,
+  "params": {},
+  "periods": {
+    "Full period": {
+      "Strategy": {
+        "total_return": 0.28884176257878025,
+        "cagr": 0.08875105642705261,
+        "volatility": 0.08013510960239838,
+        "max_drawdown": -0.09054581676761819,
+        "sharpe_rf0": 1.1012632391875452,
+        "sharpe_rf2": 0.8516847448267986,
+        "sharpe_rf": 0.47731700328567855,
+        "risk_free_rate": 0.05,
+        "calmar": 0.9801784289475045,
+        "observations": 752,
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "sharpe_cash_reference": 0.5171623131083379,
+        "annualized_excess_mean": 0.041522862498991724,
+        "mean_cash_sleeve_weight": 0.6750968121710175,
+        "mean_unsettled_weight": 0.038672957471752506,
+        "unfilled_target_days": 0,
+        "unfilled_product_days": 0,
+        "turnover_sum": 77.78009680213923,
+        "cost_sum": 3116.7997913694535
+      },
+      "Strategy (settled_only settlement)": {
+        "total_return": 0.3620027510501411,
+        "cagr": 0.10908261864984392,
+        "volatility": 0.07499697881581871,
+        "max_drawdown": -0.07116680981846768,
+        "sharpe_rf0": 1.418212385109687,
+        "sharpe_rf2": 1.1515349760220892,
+        "sharpe_rf": 0.7515188623906923,
+        "risk_free_rate": 0.05,
+        "calmar": 1.5327737596794333,
+        "observations": 752,
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "sharpe_cash_reference": 0.7940061346952596,
+        "annualized_excess_mean": 0.05963465632800846
+      },
+      "Strategy (immediate settlement)": {
+        "total_return": 0.292591156576288,
+        "cagr": 0.08981141615582544,
+        "volatility": 0.08012390579568442,
+        "max_drawdown": -0.09047263957692675,
+        "sharpe_rf0": 1.1135598384653442,
+        "sharpe_rf2": 0.8639464452915278,
+        "sharpe_rf": 0.4895263555308032,
+        "risk_free_rate": 0.05,
+        "calmar": 0.992691454298301,
+        "observations": 752,
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "sharpe_cash_reference": 0.5293588357963258,
+        "annualized_excess_mean": 0.042495775720660316
+      },
+      "BIL (cash sleeve)": {
+        "total_return": 0.1493735753359513,
+        "cagr": 0.047757882518643324,
+        "volatility": 0.0025041212290134343,
+        "max_drawdown": -0.0003093442177848349,
+        "sharpe_rf0": 18.633275201998888,
+        "sharpe_rf2": 10.646441430424844,
+        "sharpe_rf": -1.3338092269362254,
+        "risk_free_rate": 0.05,
+        "calmar": 154.3842741287682,
+        "observations": 752,
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "sharpe_cash_reference": -0.578883738730349,
+        "annualized_excess_mean": -6.700787501946836e-05
+      },
+      "SPY": {
+        "total_return": 0.8446905317740416,
+        "cagr": 0.22775770553846608,
+        "volatility": 0.15352742088987753,
+        "max_drawdown": -0.187552341614579,
+        "sharpe_rf0": 1.413273856175898,
+        "sharpe_rf2": 1.2830039676825216,
+        "sharpe_rf": 1.0875991349424572,
+        "risk_free_rate": 0.05,
+        "calmar": 1.2143687654218112,
+        "observations": 752,
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "sharpe_cash_reference": 1.108100269424065,
+        "annualized_excess_mean": 0.17024930227538285
+      }
+    }
+  },
+  "costs": {
+    "total": 3116.7997913694535,
+    "by_symbol": {
+      "DIA": 170.94340570970115,
+      "IWM": 1367.0077333962308,
+      "QQQ": 822.7983163852714,
+      "BIL": 756.05033587825
+    },
+    "traded_notional_by_symbol": {
+      "DIA": 341886.81141940225,
+      "IWM": 2734015.466792462,
+      "QQQ": 1645596.6327705428,
+      "BIL": 3780251.67939125
+    }
+  },
+  "activity": {
+    "rebalance_sessions": 87,
+    "rebalance_sessions_traded": 86,
+    "fills": 163,
+    "rebalance_fills": 127,
+    "unfilled_target_days": 0,
+    "unfilled_product_days": 0,
+    "signal_state_sessions": {
+      "holding": 387,
+      "flat": 278,
+      "entry_signal": 44,
+      "exit_signal": 43
+    }
+  },
+  "validation": {
+    "sessions": 752,
+    "start": "2023-01-03",
+    "end": "2025-12-31",
+    "min_cash": 0.0,
+    "min_unsettled": 0.0,
+    "min_shares": 0.0,
+    "cash_or_holdings_negative": false,
+    "borrowing": 0.0,
+    "share_shorting": false,
+    "self_financing_checked_each_session": true,
+    "signal_timing": "target decided at close t-1, executed at open t; session 0 starts in the cash sleeve",
+    "cash_interest_added": false,
+    "price_basis": "as_supplied",
+    "distribution_treatment": "prices as supplied by the parquet files; the engine cannot verify whether they are total-return adjusted (distributions are included only if they are)",
+    "settlement_calendar": "XNYS sessions minus US federal (bank) holidays; conservative, not a certified broker clearing calendar"
+  },
+  "provenance": {
+    "data_provider": "parquet",
+    "parquet_data_dir": "output/frozen_inputs/etf_dip_yahoo_total_return_2020_2025",
+    "csv_data_dir": "csv_data",
+    "inputs": {
+      "DIA": {
+        "ticker": "DIA",
+        "first": "2021-11-29",
+        "last": "2025-12-31",
+        "rows": 1027,
+        "open_close_sha256": "340d2f4c34ccdf50bd4498662fce91823d102659899c6ce4863280c13907ecfd"
+      },
+      "IWM": {
+        "ticker": "IWM",
+        "first": "2021-11-29",
+        "last": "2025-12-31",
+        "rows": 1027,
+        "open_close_sha256": "c1a239b8931f5a32a5bcdf75e62f581a9821cd5b42b26922a18b3c402200339c"
+      },
+      "QQQ": {
+        "ticker": "QQQ",
+        "first": "2021-11-29",
+        "last": "2025-12-31",
+        "rows": 1027,
+        "open_close_sha256": "484bca2da246213aa61dec38ade6a586bf26d4002d2a1b54322e17bf94401247"
+      },
+      "BIL": {
+        "ticker": "BIL",
+        "first": "2021-11-29",
+        "last": "2025-12-31",
+        "rows": 1027,
+        "open_close_sha256": "b6247bf874b08c6c40a03bfde3d4a06a356e403d412f75ad759cef32f28da2a1"
+      },
+      "SPY": {
+        "ticker": "SPY",
+        "first": "2021-11-29",
+        "last": "2025-12-31",
+        "rows": 1027,
+        "open_close_sha256": "ac7e0e90d443f986f2cdf89654c8bd407957260a1567aebd69f60024fd3b3da0"
+      }
+    }
+  },
+  "not_evaluated": [
+    "walk-forward analysis",
+    "Monte Carlo resampling",
+    "independent holdout"
+  ]
+}

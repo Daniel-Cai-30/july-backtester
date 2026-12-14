@@ -1,0 +1,188 @@
+{
+ "frozen_utc": "2026-12-14T05:57:25.095304+00:00",
+ "candidate": "ETF Dip time-only hold10 (BIL funded)  [custom_strategies/etf_dip_hold_variants.py, max_hold=10]; comparator: 'ETF Dip time-only hold5 (BIL funded)' (== the frozen five-session strategy, reproduced exactly in 2008-2015)",
+ "selection_rationale": "Ten sessions was selected AFTER reviewing the holding-period comparisons: 2008-2015 (hold 10: +4.46 pp over BIL, rank 2 of 5; hold 3 ranked first), and 2015-2022 (hold 10: +6.92 pp, rank 1, Sharpe 0.74, the only 90% interval above zero; but its difference from hold 5 was -0.3 to +6.9 pp, i.e. not distinguishable from zero). The 2015-2022 window overlaps the 2016-2019 validation and the 2020-2022 part of the 2020-2025 final test, so the choice is NOT independent of those periods. No additional holding periods are searched. The original five-session strategy and its frozen 2020-2025 report are preserved unchanged.",
+ "later_period_status": "2023-2025 is LATER-PERIOD RESEARCH, not a completely untouched holdout: the five-session 2020-2025 final test already included 2023-2025 results. No ten-session 2023-2025 outcome had been produced or examined when this file was written.",
+ "design": {
+  "period": "2023-01-01 .. 2025-12-31 (first session 2023-01-03, last 2025-12-31)",
+  "accounts": "separate continuous $100,000 accounts starting at the first evaluation session; not spliced into earlier runs",
+  "versions": [
+   "hold5 normal costs",
+   "hold10 normal costs",
+   "hold10 doubled costs (10 bps risk ETFs, 4 bps BIL; predefined)"
+  ],
+  "data": "existing frozen total-return download output/frozen_inputs/etf_dip_yahoo_total_return_2020_2025 (2018-11-27 .. 2025-12-31); >= 400 sessions of warm-up before 2023; nothing after 2025-12-31",
+  "inputs_sha256": {
+   "BIL.parquet": "ad14a4ff713db3e223dd4f31ab092f81f85b3e33c245fac166c32703b82ee23f",
+   "DIA.parquet": "1f2b82f32bdd4dd4d0fb44d670616b4a4e35b3d0127bb096fa127e6eddec0b56",
+   "IWM.parquet": "73c4b1fe3bfd7bd8939d06d56b2ee59756f27dd1e496c08a4dbd70504f41023f",
+   "QQQ.parquet": "e51faa5fb44559972c49d65affa7178f24949ff0520dee40b9b945ca055c0786",
+   "SPY.parquet": "dd426916a02d62fcb66f6236389cc5590e6d9624a4d1be582a22fcee22d3e936"
+  },
+  "fixed": {
+   "universe": [
+    "QQQ",
+    "IWM",
+    "DIA"
+   ],
+   "cash": "BIL",
+   "benchmark": "SPY",
+   "drop_threshold": -0.02,
+   "lookback": 3,
+   "ranking": "dip_score = ret3/(vol20*sqrt(3)), lowest first, tie alphabetical",
+   "size": 0.5,
+   "band": 1.0,
+   "costs_bps": {
+    "QQQ": 5,
+    "IWM": 5,
+    "DIA": 5,
+    "BIL": 2
+   },
+   "benchmark_cost_bps": 5.0,
+   "settlement": "gfv_aware",
+   "settlement_rules": [
+    [
+     "1900-01-01",
+     2
+    ],
+    [
+     "2024-05-28",
+     1
+    ]
+   ],
+   "seed": 42,
+   "exit": "signal at the Nth holding close (entry session = day one), sale at next permitted open, pending until sold; no SMA, stop, target, confidence model"
+  },
+  "targets": [
+   "net CAGR - BIL CAGR > 1 pp",
+   "net CAGR - BIL CAGR >= 2 pp",
+   "strategy max drawdown strictly smaller in magnitude than SPY's"
+  ]
+ },
+ "repository": {
+  "git_head": "0b8f592709aa3b1e91f5a4a90f2229766442ab04",
+  "untracked_or_modified": [
+   "?? custom_strategies/etf_dip_hold_variants.py",
+   "?? custom_strategies/etf_dip_mean_reversion.py",
+   "?? custom_strategies/etf_dip_sma_variants.py",
+   "?? scripts/audit_bil_reconciliation.py",
+   "?? scripts/audit_dip_confidence_dataset.py",
+   "?? scripts/audit_etf_dip_inputs_final.py",
+   "?? scripts/bil_cashflow_bridge.py",
+   "?? scripts/bil_data_quality_check.py",
+   "?? scripts/build_dip_confidence_dataset.py",
+   "?? scripts/build_dip_confidence_validation_dataset.py",
+   "?? scripts/compare_etf_dip_hold_periods.py",
+   "?? scripts/dip_exit_settlement_audit.py",
+   "?? scripts/dip_exit_settlement_audit_final.py",
+   "?? scripts/dip_exit_settlement_audit_hold.py",
+   "?? scripts/dip_reversion_audit.py",
+   "?? scripts/dip_reversion_audit_final.py",
+   "?? scripts/dip_reversion_audit_hold.py",
+   "?? scripts/dip_sma_comparison.py",
+   "?? scripts/evaluate_dip_confidence_model_2016_2019.py",
+   "?? scripts/fit_dip_confidence_model_v1.py",
+   "?? scripts/freeze_dip_confidence_model_v2.py",
+   "?? scripts/freeze_etf_dip_hold10_candidate.py",
+   "?? scripts/freeze_etf_dip_timeonly_final.py",
+   "?? scripts/run_dip_confidence_validation.sh",
+   "?? scripts/run_dip_sma_comparison.sh",
+   "?? scripts/run_dip_validation.sh",
+   "?? scripts/run_etf_dip_final_test.sh",
+   "?? scripts/run_etf_dip_hold_sensitivity.sh",
+   "?? scripts/run_etf_dip_hold_sensitivity_2015_2022.sh",
+   "?? scripts/stage_etf_dip_inputs.py",
+   "?? scripts/summarize_etf_dip_final_test.py",
+   "?? tests/test_dip_confidence_features.py",
+   "?? tests/test_dip_confidence_model.py",
+   "?? tests/test_etf_dip_exit_settlement.py",
+   "?? tests/test_etf_dip_hold_variants.py",
+   "?? tests/test_etf_dip_mean_reversion.py",
+   "?? tests/test_etf_dip_sma_variants.py"
+  ]
+ },
+ "environment": {
+  "python": "3.12.9 (v3.12.9:fdb81425a9a, Feb  4 2025, 12:21:36) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "pip_freeze": [
+   "beautifulsoup4==4.15.0",
+   "boto3==1.40.2",
+   "botocore==1.40.76",
+   "certifi==2026.11.20",
+   "cffi==2.1.1",
+   "charset-normalizer==3.5.3",
+   "contourpy==1.4.0",
+   "curl_cffi==0.17.1",
+   "cycler==0.12.1",
+   "exchange_calendars==4.10.1",
+   "fonttools==4.69.1",
+   "frozendict==2.5.1",
+   "ft-pandas-ta==0.3.16",
+   "idna==3.22",
+   "iniconfig==2.3.1",
+   "jmespath==1.1.0",
+   "kiwisolver==1.5.1",
+   "korean_lunar_calendar==0.4.0",
+   "matplotlib==3.10.1",
+   "multitasking==0.0.13",
+   "numpy==2.3.0",
+   "orjson==3.11.1",
+   "packaging==26.4",
+   "pandas==2.2.3",
+   "peewee==4.5.3",
+   "pillow==13.0.0",
+   "platformdirs==4.14.10",
+   "pluggy==1.7.0",
+   "protobuf==7.37.0",
+   "pyarrow==21.0.0",
+   "pycparser==3.12",
+   "Pygments==2.21.0",
+   "pyluach==2.3.0",
+   "pyparsing==3.3.3",
+   "pytest==9.2.0",
+   "python-dateutil==2.9.0.post0",
+   "python-dotenv==1.1.1",
+   "pytz==2026.6",
+   "PyYAML==6.0.2",
+   "requests==2.32.3",
+   "s3transfer==0.13.1",
+   "scipy==1.17.1",
+   "seaborn==0.13.2",
+   "six==1.17.0",
+   "soupsieve==4.1.5",
+   "toolz==1.2.0",
+   "tqdm==4.67.1",
+   "typing_extensions==4.16.0",
+   "tzdata==2026.6",
+   "urllib3==2.8.0",
+   "websockets==17.4",
+   "yfinance==0.2.65"
+  ]
+ },
+ "sha256_code": {
+  "custom_strategies/etf_dip_hold_variants.py": "4da5a877aa9215f86d46701efc213dcadd6c85b0a9d3fa775b8e7d4672c101d8",
+  "custom_strategies/etf_dip_mean_reversion.py": "129c891077f8cea02f83aa3bf38590f7f8c27bef97972d2f1617ab4925b12f13",
+  "custom_strategies/etf_dip_sma_variants.py": "1077f16b9747917ae5495f2d611b4fb0079e699c979b957e00a70a39acbd495e",
+  "helpers/target_weight_portfolio.py": "6a6c426243fe755c1b1b90ee19c88c88ec20ae7261c6ce01143e0622d417fe9a",
+  "helpers/target_weight_runner.py": "95df0f192fb3d20491c08b44f553e4bcd3c7bcdf0122cfe2727109c1ee306c40",
+  "helpers/registry.py": "806e3a71799ce9e65da7276524635505e7344784bfa938f2d3d9b0646c891463",
+  "trade_analyzer/portfolio_report.py": "7e45ebeff6562c2c4fd8e0efc807069fca12aa1466ce302719ad5a3994003742",
+  "main.py": "582322ce7897dbec16d12361d46511048952b55efd156ea09f78ae4974bb3f5e",
+  "report.py": "dffdc78b60e7edab4483a12ed397ea16f8d2ac6d5c68bcaf0c8856bae0ea2cf2",
+  "config.py": "fd430f47f2fabfafdb340e9a30a1765ed4da7cb09ce1381487f71a9f456698fa",
+  "version.py": "78e751f1283fc84260d2a93c6ea297c72d4b2412b1ce8ddf579d26287cc4f731",
+  "scripts/dip_reversion_audit_hold.py": "54bf8328fefb231413ddd2384cd8c247f0da936fbdb19a5c9c1a467088723670",
+  "scripts/dip_exit_settlement_audit_hold.py": "c9da57d0a2c45a2134093cdf5ba3de9babf85fba4447386ab84750fce12a8af5",
+  "scripts/compare_etf_dip_hold_periods.py": "e82f6fc2ccf8c93a8d66d990b9ca56bab78044670163324dc92f8de1073f1518",
+  "scripts/summarize_etf_dip_final_test.py": "cdfaf63940e2ef517937591843cde327de22182975879422a271aca84c1c89a4"
+ },
+ "code_copy": "output/frozen_code/hold10_candidate_freeze_2026-12-14",
+ "preserved": {
+  "five_session_final_report": "output/final_test/etf_dip_timeonly_2020_2025/FINAL_REPORT.md",
+  "its_freeze": "output/final_test/etf_dip_timeonly_2020_2025/FREEZE_2026-12-14.json"
+ },
+ "commands": [
+  "bash scripts/run_etf_dip_hold10_vs_hold5_2023_2025.sh"
+ ],
+ "discipline": "no retuning after seeing results; checks are not weakened to pass; a genuine defect rerun preserves the original output and is disclosed"
+}

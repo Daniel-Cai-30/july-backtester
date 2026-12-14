@@ -1,0 +1,26 @@
+{
+  "strategy_name": "ETF Dip time-only hold10 (BIL funded)",
+  "holding_period_sessions": 10,
+  "plugin_file": "custom_strategies/etf_dip_hold_variants.py (registers hold2/3/5/10/20; ONLY hold10 is selected by the command below)",
+  "signal_logic": "custom_strategies/etf_dip_mean_reversion.py::dip_signals(max_hold=10, sma_window=len(history)+1 -> the moving-average exit can never fire)",
+  "universe": ["QQQ", "IWM", "DIA"],
+  "cash_sleeve": "BIL",
+  "benchmark": "SPY (buy-and-hold, 5 bps one-time entry cost)",
+  "entry": "close[t]/close[t-3]-1 <= -0.02 at the close; candidates ranked by dip_score = ret3/(vol20*sqrt(3)) (lowest first; exact tie -> alphabetical); buy at the next open",
+  "size": "50% of current account equity at entry; shares held without resizing (band = 1.0)",
+  "exit": "entry session = holding day 1; exit signal at the 10th holding close; sale at the next permitted open; exit stays pending until every share is sold",
+  "position_limit": "one active risk position; a new entry is blocked while earlier shares are unsold",
+  "no_others": "no moving-average exit, confidence model, stop-loss or profit target",
+  "costs_bps_per_side": {"QQQ": 5.0, "IWM": 5.0, "DIA": 5.0, "BIL": 2.0},
+  "settlement": "gfv_aware (risk buys may use unsettled BIL-sale proceeds; those shares are locked until the proceeds settle); T+2 before 2024-05-28, T+1 from it",
+  "initial_capital": 100000,
+  "seed": 42,
+  "data": "Yahoo Finance total-return (yfinance auto_adjust=True) daily OHLCV for QQQ, IWM, DIA, BIL, SPY, frozen to parquet; the stage script fetches 400 calendar days of warm-up before --start",
+  "command": "python main.py --provider parquet --parquet-dir <frozen data folder> --start <start> --end <end> --capital 100000 --portfolio-strategy \"ETF Dip time-only hold10 (BIL funded)\" --set portfolio_settlement=gfv_aware --seed 42 --name <run name> --no-upload-s3",
+  "tested_windows": {
+    "2008_2015": {"start": "2008-01-01", "end": "2015-12-31", "data_folder": "output/frozen_inputs/etf_dip_yahoo_total_return"},
+    "2015_2022": {"start": "2015-01-01", "end": "2022-12-31", "data_folder": "output/frozen_inputs/etf_dip_yahoo_total_return_2015_2022"},
+    "2023_2025": {"start": "2023-01-01", "end": "2025-12-31", "data_folder": "output/frozen_inputs/etf_dip_yahoo_total_return_2020_2025"}
+  },
+  "cost_stress": "same command plus: --set 'portfolio_cost_bps={\"QQQ\":10.0,\"IWM\":10.0,\"DIA\":10.0,\"BIL\":4.0}'"
+}
