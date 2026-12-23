@@ -1,0 +1,53 @@
+{
+ "selected_hold_sessions": 3,
+ "fallback_used": false,
+ "reason": "highest net Sharpe vs cash benchmark",
+ "criterion": "net Sharpe vs cash benchmark = sqrt(252)*mean(excess)/std(excess, ddof=1); excess = strategy daily return - SHY/BIL cash-only account daily return (same engine, costs, settlement)",
+ "tie_break": "exact tie -> shorter holding period",
+ "undefined": "excluded; all undefined -> 5 sessions + flag",
+ "selection_window": [
+  "2005-01-01",
+  "2014-12-31"
+ ],
+ "candidates": [
+  2,
+  3,
+  5,
+  10,
+  20
+ ],
+ "scores": {
+  "2": -0.04249901506233536,
+  "3": 0.68315655945592,
+  "5": 0.37124321690355666,
+  "10": 0.40194702204788096,
+  "20": 0.4040919312547755
+ },
+ "frozen_protocol_sha256": "d2c6786afbb37742a40304dabb87c380f972dbf516c56f00c3dc4d30c10ae7bf",
+ "sha256_code_at_selection": {
+  "custom_strategies/etf_dip_longwindow.py": "a36ae678f0d62fbd7a530ae60ba7dd069502fe2557dc9adf0f48d96c973e3b8a",
+  "custom_strategies/etf_dip_mean_reversion.py": "129c891077f8cea02f83aa3bf38590f7f8c27bef97972d2f1617ab4925b12f13",
+  "helpers/target_weight_portfolio.py": "02f8c7203b05ae6707db68418e31a9af30edc5ee8a3691bc7f565a015a95a5e6",
+  "helpers/target_weight_runner.py": "0b5c03d925a74c240092c591fff6877a94da360ea963969afdd2459c2d17856e",
+  "helpers/registry.py": "4e393914f9cf345f9e9a2cbb00154b7e04abe3b0e15086575d9953d722189713",
+  "trade_analyzer/portfolio_report.py": "7e45ebeff6562c2c4fd8e0efc807069fca12aa1466ce302719ad5a3994003742",
+  "main.py": "582322ce7897dbec16d12361d46511048952b55efd156ea09f78ae4974bb3f5e",
+  "report.py": "dffdc78b60e7edab4483a12ed397ea16f8d2ac6d5c68bcaf0c8856bae0ea2cf2",
+  "config.py": "fd430f47f2fabfafdb340e9a30a1765ed4da7cb09ce1381487f71a9f456698fa",
+  "version.py": "78e751f1283fc84260d2a93c6ea297c72d4b2412b1ce8ddf579d26287cc4f731",
+  "scripts/stage_etf_dip_longwindow_inputs.py": "f59cb49fe9661c47a1102fef5b9557f59a4d91d646d7205f39b3c668510f5ef9",
+  "scripts/select_etf_dip_hold.py": "030424925b34496ea26213817f647ecfac09bbad753b9cb2f7c8d24506c0b7fb",
+  "scripts/summarize_etf_dip_longwindow.py": "ab82410e8e1dd6fbd9feff67084119422c41dc56ba7bf16bec297866e7cc6de6",
+  "scripts/run_etf_dip_longwindow_selection.sh": "e9e7b6273c16bf9dc9f7b2b78cf0cd4b711cc0f080973d029f5b882323833bd5",
+  "scripts/run_etf_dip_longwindow_evaluation.sh": "5cbf33db81bebada42815a1b72ae01bc09b398e1ba390541c943939bf92ffb5a",
+  "scripts/audit_etf_dip_longwindow.sh": "185576a91c3102a90c80d22b991bd9f3a347493299d5d520d08a8f490558469c",
+  "scripts/dip_longwindow_audit.py": "bfe0636045342d13e8ffcc4b7710e05d6e88559bb45b53350b013463a1ab22f8",
+  "scripts/dip_longwindow_exit_audit.py": "34933db0fedbbc095b6ddd19f76428f79fe050f16ee0aebbc74d016dcb5d9e9c",
+  "scripts/freeze_etf_dip_longwindow_protocol.py": "d161150bbfff38d4862f5234aeb3483e89dd8786a7ea5a2347053993cf149bca",
+  "tests/test_cash_transition.py": "71881c20a1285de91089b196b1eb7dbdd90d31f483af55ce4797858e4bd12221",
+  "tests/test_etf_dip_longwindow.py": "6d70ade189357117209225e65bf7e6efee25f409fc82126420027c0e5731898e",
+  "tests/test_select_etf_dip_hold.py": "7fb4e19ecd9dbc903b31e37aa9ea138384f0a70691ac055e613e303adaa743d6"
+ },
+ "selection_table_sha256": "efe66446d5ec117be36db605156fd0255dbfcb4a059cdbd8564004f207933dbe",
+ "note": "No price after 2014-12-31 existed in the inputs of these runs (truncated frozen set)."
+}

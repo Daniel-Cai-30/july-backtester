@@ -1,0 +1,17 @@
+PASS run used gfv_aware settlement  [gfv_aware]
+PASS each entry signal has exactly one exit signal (a final-session signal that cannot fill is excluded; one position still open at the endpoint is allowed and reported)  [222 entries vs 222 exits; unfillable final-session signals: 0; open at endpoint: False]
+PASS every trade traced (an exit signal on the final session close has no later open in the data: it is reported as a pending exit, not traced)  [222 of 222; pending exit at the endpoint: 0]
+PASS sales: nothing sold before eligibility, everything free sold at the earliest open, actual open price, 5 bps cost, age from entry, no overlap
+PASS unrestricted trades all executed at the normal next open
+PASS only lock-affected trades were delayed or split
+PASS no trade delayed longer than its lock
+PASS fill-aware query: a prefix-only engine run reproduces the full ledger prefix  [25 prefixes incl. every delayed-exit session; max abs diff 5.82e-11]
+
+exit timing: 222 on time, 0 delayed (one sale), 0 split; longest delay 0 session(s)
+
+unrestricted vs restricted exits:
+Restricted  Kind   
+False       on time      9
+True        on time    213
+
+wrote output/runs/h7sub-sel-full_2026-12-23_12-39-25/portfolio_runs/QQQ-IWM-DIA-SHY-BIL/ETF_Dip_selected_H7_thr3_lb3_SHY_BIL_funded/exit_trace.csv

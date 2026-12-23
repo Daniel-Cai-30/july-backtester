@@ -271,6 +271,7 @@ def simulate_target_weights(
     settle_map: dict | None = None,
     settlement_rules=DEFAULT_SETTLEMENT_RULES,
     initial_capital: float = 1.0,
+    cash_transition: tuple | None = None,
 ) -> TargetWeightResult:
     """Simulate a fully funded basket that tracks prior-close target weights.
 
@@ -302,6 +303,20 @@ def simulate_target_weights(
         calendar and *settlement_rules* when omitted.
     initial_capital : float
         Starting cash, all of it placed in the cash sleeve on session 0.
+    cash_transition : (new_cash_symbol, effective_date), optional
+        Switch the idle-cash sleeve from *cash_symbol* to *new_cash_symbol* at
+        the first session on or after *effective_date* (e.g. SHY -> BIL when
+        BIL did not yet exist; a date after the last session means no switch within the horizon). At that open the old sleeve is SOLD at its
+        actual Open (cost ``cost_bps[old]``; proceeds are a receivable on the
+        normal settlement calendar) and the new sleeve is BOUGHT at its actual
+        Open with settled cash only (cost ``cost_bps[new]``), exactly like any
+        other cash-sleeve purchase. Between sale and settlement the proceeds
+        earn nothing. Risk positions are never touched by the switch: it
+        neither sells, tops up nor trims them (a switch-only rebalance holds
+        every risk share). *new_cash_symbol* prices may be NaN before the
+        effective date (no pre-inception price is invented; the engine fills a
+        never-used placeholder) but must be finite and positive from it on.
+        ``None`` (default) leaves every code path unchanged.
     """
     if settlement not in _SETTLEMENT_MODES:
         raise ValueError(f"settlement must be one of {_SETTLEMENT_MODES}, got {settlement!r}")
@@ -310,9 +325,45 @@ def simulate_target_weights(
     if not (np.isfinite(band) and band >= 0):
         raise ValueError("band must be finite and >= 0")
     risk_symbols = list(risk_symbols)
-    symbols, op, cl, risk_w = _validate_inputs(opens, closes, targets, risk_symbols, cash_symbol)
+    new_cash, switch_i = None, None
+    if cash_transition is not None:
+        new_cash, effective = cash_transition
+        if new_cash in risk_symbols or new_cash == cash_symbol:
+            raise ValueError("cash_transition target must differ from the risk symbols and the initial cash symbol")
+        if new_cash not in opens.columns or new_cash not in closes.columns:
+            raise ValueError(f"opens/closes are missing the transition cash symbol {new_cash!r}")
+        switch_i = int(opens.index.searchsorted(pd.Timestamp(effective)))
+        if switch_i <= 0:
+            raise ValueError("cash_transition effective date must fall after the first session")
+        # An effective date after the last session means "not switched yet" (e.g. a causal prefix simulation
+        # that ends before the switch): the new sleeve is never used and needs no prices.
+        for name, frame in (("opens", opens), ("closes", closes)):
+            tail = frame[new_cash].iloc[switch_i:].to_numpy(dtype=float)
+            if not np.isfinite(tail).all() or (tail <= 0).any():
+                raise ValueError(f"{name}[{new_cash!r}] must be finite and positive from the transition on")
+        # Pre-transition values of the new sleeve are never used (zero shares, zero weight);
+        # a neutral placeholder only keeps the array arithmetic finite. Nothing is invented.
+        placeholder = {}
+        for key, frame in (("o", opens), ("c", closes)):
+            col = frame[new_cash].astype(float).copy()
+            col.iloc[:switch_i] = 1.0
+            placeholder[key] = col.to_numpy()
+        opens_in = opens.drop(columns=[new_cash])
+        closes_in = closes.drop(columns=[new_cash])
+    else:
+        opens_in, closes_in = opens, closes
+    symbols, op, cl, risk_w = _validate_inputs(opens_in, closes_in, targets, risk_symbols, cash_symbol)
+    if new_cash is not None:
+        symbols = symbols + [new_cash]
+        op = np.column_stack([op, placeholder["o"]])
+        cl = np.column_stack([cl, placeholder["c"]])
     dates = opens.index
     n_risk = len(risk_symbols)
+    k_old = n_risk                      # the initial cash sleeve
+    k_new = len(symbols) - 1            # == k_old unless a transition is configured
+
+    def _cash_index(i):
+        return k_new if (switch_i is not None and i >= switch_i) else k_old
     fees = _validate_costs(cost_bps, symbols)
     coeffs = None
     if exposure is not None:
@@ -339,12 +390,10 @@ def simulate_target_weights(
         return float(acc) / total
 
     def _basket(i):
-        if i == 0:
-            w = np.zeros(len(symbols))
-        else:
-            w = np.zeros(len(symbols))
+        w = np.zeros(len(symbols))
+        if i != 0:
             w[:n_risk] = risk_w[i - 1]
-        w[-1] = 1 - w[:n_risk].sum()
+        w[_cash_index(i)] = 1 - w[:n_risk].sum()
         if w.min() < 0 or not np.isfinite(w).all():
             raise FundingViolation("Basket would require leverage")
         return w
@@ -379,7 +428,10 @@ def simulate_target_weights(
             drift_trigger = bool(n_risk and drift.max() > band)
         product_exit = bool(np.any((q[:n_risk] > 0) & (weights[:n_risk] == 0)))
         product_entry = bool(np.any((q[:n_risk] == 0) & (weights[:n_risk] > 0)))
-        rebalance = i == 0 or product_exit or product_entry or drift_trigger
+        # A held old sleeve at/after the switch date must be sold (a transition-only rebalance).
+        cash_switch = bool(switch_i is not None and i >= switch_i and q[k_old] > 0)
+        other_trigger = bool(i == 0 or product_exit or product_entry or drift_trigger)
+        rebalance = other_trigger or cash_switch
         cost = turnover = 0.0
         if rebalance:
             # Plan the allocation on post-cost NAV; purchases below are still
@@ -388,6 +440,9 @@ def simulate_target_weights(
             for _ in range(20):
                 after = before - float((fees * np.abs(weights * after - old)).sum())
             desired_values = weights * after
+            if cash_switch and not other_trigger:
+                # Switch only: every risk share is held exactly (no top-up, no trim).
+                desired_values[:n_risk] = old[:n_risk]
             sells = np.maximum(old - desired_values, 0.0)
             for j, sale in enumerate(sells):
                 full_exit = bool(weights[j] == 0)
@@ -418,7 +473,7 @@ def simulate_target_weights(
                 fills.append({"Date": date, "Symbol": symbols[j], "Side": "SELL",
                               "Shares": sale / op[i, j], "Price": op[i, j], "Notional": sale,
                               "Cost": expense, "NetCash": proceeds, "SettlementDate": settles,
-                              "Reason": "rebalance"})
+                              "Reason": "cash_switch" if (cash_switch and j == k_old) else "rebalance"})
             # Desired risk holdings have priority over parking idle cash.
             for j in range(n_risk):
                 deficit = max(desired_values[j] - q[j] * op[i, j], 0.0)
@@ -457,7 +512,7 @@ def simulate_target_weights(
                                       "RestrictedUntil": (max(d for d, _ in unsettled_used)
                                                           if unsettled_used else pd.NaT)})
         # Every dollar of settled cash goes to the cash sleeve; receivables wait.
-        k = len(symbols) - 1
+        k = _cash_index(i)
         purchase = max(cash, 0) / (1 + fees[k])
         q[k] += purchase / op[i, k]
         cash -= purchase * (1 + fees[k])
@@ -508,6 +563,9 @@ def simulate_target_weights(
             row[f"{s}_weight"] = values[j] / nav
         for j, s in enumerate(symbols):
             row[f"{s}_target_weight"] = weights[j]
+        if new_cash is not None:
+            row["cash_sleeve"] = symbols[_cash_index(i)]
+            row["cash_sleeve_weight"] = (values[k_old] + values[k_new]) / nav
         rows.append(row)
         previous = nav
     ledger = pd.DataFrame(rows).set_index("date")

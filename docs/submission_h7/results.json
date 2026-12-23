@@ -1,0 +1,578 @@
+{
+ "later": {
+  "sel": {
+   "run": "h7sub-sel-later_2026-12-23_12-39-25",
+   "hold": 7,
+   "first": "2015-01-02",
+   "last": "2025-12-31",
+   "sessions": 2766,
+   "net_cagr": 0.07417519935762207,
+   "cash_cagr": 0.018432432267150745,
+   "excess_cagr_pp": 5.574276709047132,
+   "max_dd": -0.15987511328892146,
+   "spy_max_dd": -0.337172753211497,
+   "spy_max_dd_no_entry_cost": -0.33717275321149753,
+   "sharpe_vs_cash": 0.7118895355051074,
+   "calendar_year_returns": {
+    "2015": {
+     "strategy": -0.0165431834127868,
+     "cash": -0.0012927905564347,
+     "SPY": 0.0077184485628087
+    },
+    "2016": {
+     "strategy": 0.0394126360926945,
+     "cash": 0.0010949841764675,
+     "SPY": 0.1199792738532896
+    },
+    "2017": {
+     "strategy": 0.0225322781741545,
+     "cash": 0.0068912134839864,
+     "SPY": 0.2170538921127887
+    },
+    "2018": {
+     "strategy": 0.0033743996981272,
+     "cash": 0.0173728493144413,
+     "SPY": -0.0456900127641275
+    },
+    "2019": {
+     "strategy": 0.1082670749571599,
+     "cash": 0.0203194851736847,
+     "SPY": 0.3122387332621341
+    },
+    "2020": {
+     "strategy": 0.3177842071761623,
+     "cash": 0.0039861737040631,
+     "SPY": 0.1833158562777048
+    },
+    "2021": {
+     "strategy": 0.0649566025806043,
+     "cash": -0.0009835422736775,
+     "SPY": 0.2872879640503947
+    },
+    "2022": {
+     "strategy": 0.097630681502695,
+     "cash": 0.0140453959267599,
+     "SPY": -0.1817534712833134
+    },
+    "2023": {
+     "strategy": 0.0763995272266166,
+     "cash": 0.049449115405276,
+     "SPY": 0.2617575866489829
+    },
+    "2024": {
+     "strategy": 0.1298958588557557,
+     "cash": 0.0519301202126989,
+     "SPY": 0.2488646294579688
+    },
+    "2025": {
+     "strategy": 0.0071967728836435,
+     "cash": 0.0414709858646145,
+     "SPY": 0.1771906377670284
+    }
+   },
+   "trades_closed": 112,
+   "open_at_end": 0,
+   "avg_holding_sessions": 7.0,
+   "max_holding_sessions": 7,
+   "avg_risk_exposure_all_sessions": 0.14216748574735202,
+   "avg_risk_exposure_when_holding": 0.5015755938484384,
+   "costs_total": 10958.751920358234,
+   "costs_risk_etfs": 8401.924068118318,
+   "costs_cash_sleeve": 2556.827852239914,
+   "costs_pct_of_capital": 0.10958751920358234,
+   "exits_on_time": 112,
+   "exits_delayed": 0,
+   "exits_partial_split": 0,
+   "max_sessions_late": 0,
+   "entries_missed": 0,
+   "entry_signals_blocked_while_exit_pending": 0,
+   "unfilled_target_days": 0,
+   "unfilled_product_days": 0,
+   "final_signal_state": "flat",
+   "ending_nav": 219324.14680992856,
+   "ending_unsettled": 0.0,
+   "ending_cash": 0.0,
+   "ending_positions": {
+    "DIA": 0.0,
+    "IWM": 0.0,
+    "QQQ": 0.0,
+    "BIL": 2480.35775184709
+   },
+   "cash_sleeve": {
+    "initial": "SHY",
+    "transition_to": "BIL",
+    "sleeves_used": [
+     "BIL"
+    ],
+    "effective_date_requested": "2007-06-27",
+    "switched_in_run": false,
+    "first_session_on_new_sleeve": null
+   },
+   "audits_failed": [],
+   "excess_cagr_gt_1pp": true,
+   "excess_cagr_ge_2pp": true,
+   "max_dd_strictly_smaller_than_spy": true,
+   "label": "Selected: H=7, -3%, 3-session",
+   "excess_ge_1pp": true,
+   "excess_ge_2pp": true,
+   "dd_pass": true
+  },
+  "base": {
+   "run": "h7sub-base-later_2026-12-23_12-39-25",
+   "hold": 5,
+   "first": "2015-01-02",
+   "last": "2025-12-31",
+   "sessions": 2766,
+   "net_cagr": 0.055476395239822285,
+   "cash_cagr": 0.018432432267150745,
+   "excess_cagr_pp": 3.704396297267154,
+   "max_dd": -0.14598842927088573,
+   "spy_max_dd": -0.337172753211497,
+   "spy_max_dd_no_entry_cost": -0.33717275321149753,
+   "sharpe_vs_cash": 0.4789929658009571,
+   "calendar_year_returns": {
+    "2015": {
+     "strategy": 0.0126813012829096,
+     "cash": -0.0012927905564347,
+     "SPY": 0.0077184485628087
+    },
+    "2016": {
+     "strategy": 0.0155960854541881,
+     "cash": 0.0010949841764675,
+     "SPY": 0.1199792738532896
+    },
+    "2017": {
+     "strategy": 0.017726019211613,
+     "cash": 0.0068912134839864,
+     "SPY": 0.2170538921127887
+    },
+    "2018": {
+     "strategy": 0.0025309432019198,
+     "cash": 0.0173728493144413,
+     "SPY": -0.0456900127641275
+    },
+    "2019": {
+     "strategy": 0.0551602398554988,
+     "cash": 0.0203194851736847,
+     "SPY": 0.3122387332621341
+    },
+    "2020": {
+     "strategy": 0.1901686207156467,
+     "cash": 0.0039861737040631,
+     "SPY": 0.1833158562777048
+    },
+    "2021": {
+     "strategy": 0.0121289167969518,
+     "cash": -0.0009835422736775,
+     "SPY": 0.2872879640503947
+    },
+    "2022": {
+     "strategy": 0.0616269394887991,
+     "cash": 0.0140453959267599,
+     "SPY": -0.1817534712833134
+    },
+    "2023": {
+     "strategy": 0.0473685427481347,
+     "cash": 0.049449115405276,
+     "SPY": 0.2617575866489829
+    },
+    "2024": {
+     "strategy": 0.1136583002809659,
+     "cash": 0.0519301202126989,
+     "SPY": 0.2488646294579688
+    },
+    "2025": {
+     "strategy": 0.0951329449287456,
+     "cash": 0.0414709858646145,
+     "SPY": 0.1771906377670284
+    }
+   },
+   "trades_closed": 205,
+   "open_at_end": 0,
+   "avg_holding_sessions": 5.0,
+   "max_holding_sessions": 5,
+   "avg_risk_exposure_all_sessions": 0.18555212471245827,
+   "avg_risk_exposure_when_holding": 0.5007191970289362,
+   "costs_total": 17050.53043563452,
+   "costs_risk_etfs": 13177.610083198773,
+   "costs_cash_sleeve": 3872.920352435744,
+   "costs_pct_of_capital": 0.1705053043563452,
+   "exits_on_time": 205,
+   "exits_delayed": 0,
+   "exits_partial_split": 0,
+   "max_sessions_late": 0,
+   "entries_missed": 0,
+   "entry_signals_blocked_while_exit_pending": 0,
+   "unfilled_target_days": 0,
+   "unfilled_product_days": 0,
+   "final_signal_state": "entry_signal",
+   "ending_nav": 180873.7232268087,
+   "ending_unsettled": 0.0,
+   "ending_cash": 0.0,
+   "ending_positions": {
+    "DIA": 0.0,
+    "IWM": 0.0,
+    "QQQ": 0.0,
+    "BIL": 2045.5182342501244
+   },
+   "cash_sleeve": {
+    "initial": "SHY",
+    "transition_to": "BIL",
+    "sleeves_used": [
+     "BIL"
+    ],
+    "effective_date_requested": "2007-06-27",
+    "switched_in_run": false,
+    "first_session_on_new_sleeve": null
+   },
+   "audits_failed": [],
+   "excess_cagr_gt_1pp": true,
+   "excess_cagr_ge_2pp": true,
+   "max_dd_strictly_smaller_than_spy": true,
+   "label": "Baseline: H=5, -2%, 3-session",
+   "excess_ge_1pp": true,
+   "excess_ge_2pp": true,
+   "dd_pass": true
+  }
+ },
+ "full": {
+  "sel": {
+   "run": "h7sub-sel-full_2026-12-23_12-39-25",
+   "hold": 7,
+   "first": "2005-01-03",
+   "last": "2025-12-31",
+   "sessions": 5283,
+   "net_cagr": 0.07675355171262344,
+   "cash_cagr": 0.014922565849961433,
+   "excess_cagr_pp": 6.1830985862662,
+   "max_dd": -0.15987511328892168,
+   "spy_max_dd": -0.5518943347045874,
+   "spy_max_dd_no_entry_cost": -0.5518943347045909,
+   "sharpe_vs_cash": 0.7485765992462818,
+   "calendar_year_returns": {
+    "2005": {
+     "strategy": 0.0732700926203364,
+     "cash": 0.0158494130253801,
+     "SPY": 0.0418112336092182
+    },
+    "2006": {
+     "strategy": 0.0466001189709575,
+     "cash": 0.0389408050107698,
+     "SPY": 0.1584525925934534
+    },
+    "2007": {
+     "strategy": 0.0601589253713383,
+     "cash": 0.0413344340568673,
+     "SPY": 0.0514621790544433
+    },
+    "2008": {
+     "strategy": 0.0875240519931737,
+     "cash": 0.0158571182253082,
+     "SPY": -0.3679500001689156
+    },
+    "2009": {
+     "strategy": 0.132698689398135,
+     "cash": 0.002708638884979,
+     "SPY": 0.2635173817525023
+    },
+    "2010": {
+     "strategy": 0.1153168605279622,
+     "cash": -0.0004362193940652,
+     "SPY": 0.1505618087056577
+    },
+    "2011": {
+     "strategy": 0.1042847217889735,
+     "cash": -0.0003924427166164,
+     "SPY": 0.0189499114912543
+    },
+    "2012": {
+     "strategy": 0.061463735833569,
+     "cash": -0.0004362654206846,
+     "SPY": 0.1599032308596333
+    },
+    "2013": {
+     "strategy": 0.0589507299272344,
+     "cash": -0.0008734380202637,
+     "SPY": 0.3230774536967831
+    },
+    "2014": {
+     "strategy": 0.0581397608131852,
+     "cash": -0.0006555721632012,
+     "SPY": 0.1346383329170932
+    },
+    "2015": {
+     "strategy": -0.0165617924295901,
+     "cash": -0.0013116881418999,
+     "SPY": 0.0123427614024094
+    },
+    "2016": {
+     "strategy": 0.0394126360926945,
+     "cash": 0.0010949841764631,
+     "SPY": 0.1199792738532896
+    },
+    "2017": {
+     "strategy": 0.0225322781741565,
+     "cash": 0.0068912134839878,
+     "SPY": 0.2170538921127887
+    },
+    "2018": {
+     "strategy": 0.0033743996981263,
+     "cash": 0.017372849314442,
+     "SPY": -0.0456900127641275
+    },
+    "2019": {
+     "strategy": 0.1082670749571586,
+     "cash": 0.0203194851736847,
+     "SPY": 0.3122387332621341
+    },
+    "2020": {
+     "strategy": 0.3177842071761654,
+     "cash": 0.0039861737040634,
+     "SPY": 0.1833158562777048
+    },
+    "2021": {
+     "strategy": 0.0649566025806056,
+     "cash": -0.0009835422736759,
+     "SPY": 0.2872879640503947
+    },
+    "2022": {
+     "strategy": 0.0976306815026963,
+     "cash": 0.0140453959267596,
+     "SPY": -0.1817534712833134
+    },
+    "2023": {
+     "strategy": 0.07639952722662,
+     "cash": 0.0494491154052745,
+     "SPY": 0.2617575866489829
+    },
+    "2024": {
+     "strategy": 0.1298958588557557,
+     "cash": 0.0519301202126996,
+     "SPY": 0.2488646294579688
+    },
+    "2025": {
+     "strategy": 0.0071967728836426,
+     "cash": 0.0414709858646125,
+     "SPY": 0.1771906377670284
+    }
+   },
+   "trades_closed": 222,
+   "open_at_end": 0,
+   "avg_holding_sessions": 7.0,
+   "max_holding_sessions": 7,
+   "avg_risk_exposure_all_sessions": 0.1475462489511067,
+   "avg_risk_exposure_when_holding": 0.5016002787700752,
+   "costs_total": 34146.472716652395,
+   "costs_risk_etfs": 26103.656707127917,
+   "costs_cash_sleeve": 8042.81600952448,
+   "costs_pct_of_capital": 0.34146472716652393,
+   "exits_on_time": 222,
+   "exits_delayed": 0,
+   "exits_partial_split": 0,
+   "max_sessions_late": 0,
+   "entries_missed": 0,
+   "entry_signals_blocked_while_exit_pending": 0,
+   "unfilled_target_days": 0,
+   "unfilled_product_days": 0,
+   "final_signal_state": "flat",
+   "ending_nav": 471297.9614563647,
+   "ending_unsettled": 0.0,
+   "ending_cash": 0.0,
+   "ending_positions": {
+    "DIA": 0.0,
+    "IWM": 0.0,
+    "QQQ": 0.0,
+    "SHY": 0.0,
+    "BIL": 5329.9537197839745
+   },
+   "cash_sleeve": {
+    "initial": "SHY",
+    "transition_to": "BIL",
+    "sleeves_used": [
+     "SHY",
+     "BIL"
+    ],
+    "effective_date_requested": "2007-06-27",
+    "switched_in_run": true,
+    "first_session_on_new_sleeve": "2007-06-27"
+   },
+   "audits_failed": [],
+   "excess_cagr_gt_1pp": true,
+   "excess_cagr_ge_2pp": true,
+   "max_dd_strictly_smaller_than_spy": true,
+   "label": "Selected: H=7, -3%, 3-session",
+   "excess_ge_1pp": true,
+   "excess_ge_2pp": true,
+   "dd_pass": true
+  },
+  "base": {
+   "run": "h7sub-base-full_2026-12-23_12-39-25",
+   "hold": 5,
+   "first": "2005-01-03",
+   "last": "2025-12-31",
+   "sessions": 5283,
+   "net_cagr": 0.04802667627454116,
+   "cash_cagr": 0.014922565849961433,
+   "excess_cagr_pp": 3.3104110424579725,
+   "max_dd": -0.16438818509267483,
+   "spy_max_dd": -0.5518943347045874,
+   "spy_max_dd_no_entry_cost": -0.5518943347045909,
+   "sharpe_vs_cash": 0.4263932826397664,
+   "calendar_year_returns": {
+    "2005": {
+     "strategy": 0.0342351251558545,
+     "cash": 0.0158494130253801,
+     "SPY": 0.0418112336092182
+    },
+    "2006": {
+     "strategy": 0.124660646357009,
+     "cash": 0.0389408050107698,
+     "SPY": 0.1584525925934534
+    },
+    "2007": {
+     "strategy": 0.0609725012864403,
+     "cash": 0.0413344340568673,
+     "SPY": 0.0514621790544433
+    },
+    "2008": {
+     "strategy": 0.0007233969142288,
+     "cash": 0.0158571182253082,
+     "SPY": -0.3679500001689156
+    },
+    "2009": {
+     "strategy": -0.0792103951197682,
+     "cash": 0.002708638884979,
+     "SPY": 0.2635173817525023
+    },
+    "2010": {
+     "strategy": 0.0333362729875816,
+     "cash": -0.0004362193940652,
+     "SPY": 0.1505618087056577
+    },
+    "2011": {
+     "strategy": 0.0335385738438458,
+     "cash": -0.0003924427166164,
+     "SPY": 0.0189499114912543
+    },
+    "2012": {
+     "strategy": 0.0945238908478431,
+     "cash": -0.0004362654206846,
+     "SPY": 0.1599032308596333
+    },
+    "2013": {
+     "strategy": 0.0763299507138413,
+     "cash": -0.0008734380202637,
+     "SPY": 0.3230774536967831
+    },
+    "2014": {
+     "strategy": 0.0331558300245857,
+     "cash": -0.0006555721632012,
+     "SPY": 0.1346383329170932
+    },
+    "2015": {
+     "strategy": 0.0126621392790158,
+     "cash": -0.0013116881418999,
+     "SPY": 0.0123427614024094
+    },
+    "2016": {
+     "strategy": 0.0155960854541874,
+     "cash": 0.0010949841764631,
+     "SPY": 0.1199792738532896
+    },
+    "2017": {
+     "strategy": 0.0177260192116148,
+     "cash": 0.0068912134839878,
+     "SPY": 0.2170538921127887
+    },
+    "2018": {
+     "strategy": 0.0025309432019193,
+     "cash": 0.017372849314442,
+     "SPY": -0.0456900127641275
+    },
+    "2019": {
+     "strategy": 0.0551602398554997,
+     "cash": 0.0203194851736847,
+     "SPY": 0.3122387332621341
+    },
+    "2020": {
+     "strategy": 0.1901686207156498,
+     "cash": 0.0039861737040634,
+     "SPY": 0.1833158562777048
+    },
+    "2021": {
+     "strategy": 0.0121289167969544,
+     "cash": -0.0009835422736759,
+     "SPY": 0.2872879640503947
+    },
+    "2022": {
+     "strategy": 0.0616269394888029,
+     "cash": 0.0140453959267596,
+     "SPY": -0.1817534712833134
+    },
+    "2023": {
+     "strategy": 0.0473685427481329,
+     "cash": 0.0494491154052745,
+     "SPY": 0.2617575866489829
+    },
+    "2024": {
+     "strategy": 0.1136583002809679,
+     "cash": 0.0519301202126996,
+     "SPY": 0.2488646294579688
+    },
+    "2025": {
+     "strategy": 0.0951329449287472,
+     "cash": 0.0414709858646125,
+     "SPY": 0.1771906377670284
+    }
+   },
+   "trades_closed": 383,
+   "open_at_end": 0,
+   "avg_holding_sessions": 5.0,
+   "max_holding_sessions": 5,
+   "avg_risk_exposure_all_sessions": 0.18149546642391592,
+   "avg_risk_exposure_when_holding": 0.5007000256488501,
+   "costs_total": 38804.07134536337,
+   "costs_risk_etfs": 30173.077336832142,
+   "costs_cash_sleeve": 8630.994008531228,
+   "costs_pct_of_capital": 0.3880407134536337,
+   "exits_on_time": 383,
+   "exits_delayed": 0,
+   "exits_partial_split": 0,
+   "max_sessions_late": 0,
+   "entries_missed": 0,
+   "entry_signals_blocked_while_exit_pending": 0,
+   "unfilled_target_days": 0,
+   "unfilled_product_days": 0,
+   "final_signal_state": "entry_signal",
+   "ending_nav": 267356.9625468605,
+   "ending_unsettled": 0.0,
+   "ending_cash": 0.0,
+   "ending_positions": {
+    "DIA": 0.0,
+    "IWM": 0.0,
+    "QQQ": 0.0,
+    "SHY": 0.0,
+    "BIL": 3023.5654587458216
+   },
+   "cash_sleeve": {
+    "initial": "SHY",
+    "transition_to": "BIL",
+    "sleeves_used": [
+     "SHY",
+     "BIL"
+    ],
+    "effective_date_requested": "2007-06-27",
+    "switched_in_run": true,
+    "first_session_on_new_sleeve": "2007-06-27"
+   },
+   "audits_failed": [],
+   "excess_cagr_gt_1pp": true,
+   "excess_cagr_ge_2pp": true,
+   "max_dd_strictly_smaller_than_spy": true,
+   "label": "Baseline: H=5, -2%, 3-session",
+   "excess_ge_1pp": true,
+   "excess_ge_2pp": true,
+   "dd_pass": true
+  }
+ }
+}

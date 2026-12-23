@@ -1,0 +1,41 @@
+{
+ "created_utc": "2026-12-23T04:38:37+00:00",
+ "selected": {
+  "hold_sessions": 7,
+  "threshold": -0.03,
+  "lookback_sessions": 3,
+  "sharpe_vs_cash": 0.7878605349554555,
+  "entries": 110
+ },
+ "window": [
+  "2005-01-01",
+  "2014-12-31"
+ ],
+ "last_session_read": "2014-12-31",
+ "criterion": "net Sharpe vs SHY/BIL cash benchmark, sqrt(252)*mean(excess)/sd(excess, ddof=1); eligible: >= 10 entries in the window",
+ "tie_break": "exact tie -> shorter hold, then the less strict (larger) threshold, then the shorter lookback",
+ "grid": {
+  "hold_sessions": [
+   3,
+   5,
+   7,
+   10,
+   14
+  ],
+  "threshold": [
+   -0.01,
+   -0.015,
+   -0.02,
+   -0.03
+  ],
+  "lookback_sessions": [
+   2,
+   3,
+   5
+  ],
+  "settings": 60
+ },
+ "grid_size_eligible": 60,
+ "simulator": "scripts/walk_forward_etf_dip.py (fast stand-alone simulator, not the engine; no settlement lock)",
+ "sha256_simulator": "729cd120daf72b3263c425fe00ca92d988b58eac13235d5e51a6610941b8146d"
+}

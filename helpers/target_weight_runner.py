@@ -183,7 +183,7 @@ def resolve_settings(entry: dict, config: dict) -> dict:
     if not (np.isfinite(band) and band >= 0):
         raise PortfolioConfigError(f"portfolio_rebalance_band must be a finite number >= 0 "
                                    f"(0.02 = 2 percentage points); got {config.get('portfolio_rebalance_band')!r}")
-    products = list(entry["symbols"]) + [entry["cash_symbol"]]
+    products = list(entry["symbols"]) + [entry["cash_symbol"]] + _transition_symbols(entry)
     override = config.get("portfolio_cost_bps") or {}
     if not isinstance(override, dict):
         raise PortfolioConfigError(f"portfolio_cost_bps must be a mapping of product ticker to bps; "
@@ -257,6 +257,43 @@ def _same_instrument(a, b) -> bool:
     return _extract_canonical_name(a)[0] == _extract_canonical_name(b)[0]
 
 
+def _transition_symbols(entry: dict) -> list:
+    """``[new cash symbol]`` when the strategy switches its cash sleeve, else ``[]``."""
+    tr = entry.get("cash_transition")
+    return [tr[0]] if tr else []
+
+
+def cash_label(entry: dict) -> str:
+    """Name of the cash sleeve in reports: ``SHY/BIL`` with a transition, else the symbol."""
+    tr = entry.get("cash_transition")
+    return f"{entry['cash_symbol']}/{tr[0]}" if tr else entry["cash_symbol"]
+
+
+def resolve_cash_policy(entry: dict, sessions: pd.DatetimeIndex, cost_bps: dict) -> dict:
+    """How the engine is called for these *sessions*: cash symbol, switch, costs, label.
+
+    * switch inside the run (first session < effective date <= last): the initial sleeve, the
+      ``cash_transition`` pair, and the costs of every traded symbol;
+    * run starts on/after the effective date: the new sleeve only (no switch, SHY never held);
+    * run ends before it: the initial sleeve only.
+    """
+    tr = entry.get("cash_transition")
+    initial = entry["cash_symbol"]
+    risk = list(entry["symbols"])
+    if not tr:
+        return {"cash_symbol": initial, "cash_transition": None, "label": initial,
+                "cost_bps": dict(cost_bps), "products": risk + [initial]}
+    eff = pd.Timestamp(tr[1])
+    if sessions[0] < eff <= sessions[-1]:
+        traded = risk + [initial, tr[0]]
+        return {"cash_symbol": initial, "cash_transition": (tr[0], tr[1]), "label": f"{initial}/{tr[0]}",
+                "cost_bps": {k: v for k, v in cost_bps.items() if k in traded}, "products": traded}
+    only = tr[0] if eff <= sessions[0] else initial
+    traded = risk + [only]
+    return {"cash_symbol": only, "cash_transition": None, "label": only,
+            "cost_bps": {k: v for k, v in cost_bps.items() if k in traded}, "products": traded}
+
+
 def _requests(entry: dict, config: dict) -> dict:
     """``{data key: provider ticker}`` exactly as :func:`fetch_inputs` fetches them.
 
@@ -267,7 +304,7 @@ def _requests(entry: dict, config: dict) -> dict:
     """
     symbol_map = dict(_cfg(config, "portfolio_symbol_map") or {})
     requests = {}
-    for s in list(entry["symbols"]) + [entry["cash_symbol"]]:
+    for s in list(entry["symbols"]) + [entry["cash_symbol"]] + _transition_symbols(entry):
         requests[s] = symbol_map.get(s, s)
     for role, ticker in entry["signal_symbols"].items():
         requests[role] = symbol_map.get(role, symbol_map.get(ticker, ticker))
@@ -291,7 +328,7 @@ def substitutions(entry: dict, config: dict) -> dict:
     """
     requests = _requests(entry, config)
     out = {}
-    names = list(entry["symbols"]) + [entry["cash_symbol"]]
+    names = list(entry["symbols"]) + [entry["cash_symbol"]] + _transition_symbols(entry)
     bench = _benchmark(config)
     if bench and bench not in names:
         names.append(bench)
@@ -356,7 +393,7 @@ def fetch_inputs(entry: dict, config: dict, fetcher) -> tuple[dict, dict]:
 
 
 def build_sessions(data: dict, products: list, cash_symbol: str, benchmark: str | None,
-                   start: str, end: str | None, signal_roles=()) -> pd.DatetimeIndex:
+                   start: str, end: str | None, signal_roles=(), late_products: dict | None = None) -> pd.DatetimeIndex:
     """Evaluation sessions: every bar of any product or the benchmark in [start, end].
 
     Every product (including the cash sleeve) and the benchmark must trade on
@@ -364,14 +401,19 @@ def build_sessions(data: dict, products: list, cash_symbol: str, benchmark: str 
     bar on every session and history before the first one. A product that
     starts after the first session, or ends before the last, refuses the run:
     no pre-inception history is synthesised and the window is never silently
-    shortened.
+    shortened. ``late_products`` ``{symbol: first_required_date}`` (a cash sleeve
+    that only starts trading at a planned transition) is checked only from that
+    date on; it contributes no sessions before it.
     """
+    late_products = dict(late_products or {})
     lo = pd.Timestamp(start)
     hi = pd.Timestamp(end) if end else None
     tradables = list(products) + ([benchmark] if benchmark else [])
     union = pd.DatetimeIndex([])
     for s in tradables:
         idx = data[s].index
+        if s in late_products:
+            idx = idx[idx >= pd.Timestamp(late_products[s])]
         union = union.union(idx[(idx >= lo) & ((idx <= hi) if hi is not None else True)])
     if union.empty:
         raise PortfolioDataError(f"No product bars between {start} and {end}")
@@ -381,6 +423,22 @@ def build_sessions(data: dict, products: list, cash_symbol: str, benchmark: str 
     problems = []
     for s in tradables:
         df = data[s]
+        if s in late_products:
+            need = sessions[sessions >= pd.Timestamp(late_products[s])]
+            if len(need) == 0:
+                continue                       # the run ends before the switch: the new sleeve is never used
+            if df.index.min() > need[0]:
+                problems.append(f"{s} starts {df.index.min().date()}, after its required first session {need[0].date()}")
+                continue
+            missing = need.difference(df.index)
+            if len(missing):
+                problems.append(f"{s} is missing {len(missing)} session(s) after its transition, e.g. "
+                                f"{[str(d.date()) for d in missing[:5]]}")
+                continue
+            px = df.loc[need, ["Open", "Close"]]
+            if not np.isfinite(px.to_numpy(dtype=float)).all() or (px <= 0).any().any():
+                problems.append(f"{s} has missing or non-positive Open/Close on a session after its transition")
+            continue
         if df.index.min() > sessions[0]:
             problems.append(f"{s} starts {df.index.min().date()}, after the first session "
                             f"{sessions[0].date()}; set start_date >= {df.index.min().date()}")
@@ -462,8 +520,10 @@ def run_target_weight_backtest(config: dict, run_dir: str, run_id: str, fetcher)
     if not (np.isfinite(capital) and capital > 0):
         raise PortfolioConfigError(f"initial_capital must be positive and finite; got {capital!r}")
     bench = _benchmark(config)
-    products = list(entry["symbols"]) + [entry["cash_symbol"]]
+    transition = entry.get("cash_transition")
+    products = list(entry["symbols"]) + [entry["cash_symbol"]] + _transition_symbols(entry)
     cash_symbol = entry["cash_symbol"]
+    cash_lbl = cash_label(entry)
 
     logger.info("=" * 60)
     logger.info("  TARGET-WEIGHT PORTFOLIO RUN (issue #487)")
@@ -478,7 +538,8 @@ def run_target_weight_backtest(config: dict, run_dir: str, run_id: str, fetcher)
     data, provenance = fetch_inputs(entry, config, fetcher)
     sessions = build_sessions(data, products, cash_symbol, bench,
                               config["start_date"], config.get("end_date"),
-                              signal_roles=list(entry["signal_symbols"]))
+                              signal_roles=list(entry["signal_symbols"]),
+                              late_products={transition[0]: transition[1]} if transition else None)
     signals = compute_targets(entry, data, sessions)
     opens = pd.DataFrame({s: data[s]["Open"].reindex(sessions) for s in products})
     closes = pd.DataFrame({s: data[s]["Close"].reindex(sessions) for s in products})
@@ -486,10 +547,18 @@ def run_target_weight_backtest(config: dict, run_dir: str, run_id: str, fetcher)
     settle_map = twp.settlement_dates(sessions, rules)
     common = dict(exposure=entry["exposure"], band=band, cost_bps=cost_bps,
                   settle_map=settle_map, settlement_rules=rules, initial_capital=capital)
+    policy = resolve_cash_policy(entry, sessions, cost_bps)
+    cash_symbol, cash_lbl, products = policy["cash_symbol"], policy["label"], policy["products"]
+    common["cost_bps"] = policy["cost_bps"]
+    if policy["cash_transition"]:
+        common["cash_transition"] = policy["cash_transition"]
 
     runs = {mode: twp.simulate_target_weights(opens, closes, targets, entry["symbols"], cash_symbol,
                                               settlement=mode, **common)
             for mode in SETTLEMENT_ORDER}
+    if "cash_transition" in common:
+        for _run in runs.values():                 # reports read "<cash label>_weight"
+            _run.ledger[f"{cash_lbl}_weight"] = _run.ledger["cash_sleeve_weight"]
     result = runs[settlement]
     # comparison_ledger.csv keeps its original meaning (the parity script reads it).
     other = twp.IMMEDIATE if settlement != twp.IMMEDIATE else twp.SETTLED_ONLY
@@ -497,14 +566,20 @@ def run_target_weight_backtest(config: dict, run_dir: str, run_id: str, fetcher)
     zero = pd.DataFrame(0.0, index=sessions, columns=list(entry["symbols"]))
     cash_only = twp.simulate_target_weights(opens, closes, zero, entry["symbols"], cash_symbol,
                                             settlement=twp.SETTLED_ONLY, **common)
-    cash_ref = closes[cash_symbol].pct_change(fill_method=None)
-    cash_ref.iloc[0] = closes[cash_symbol].iloc[0] / opens[cash_symbol].iloc[0] - 1
+    if "cash_transition" in common:
+        # Same cash-instrument policy as the strategy: the benchmark is the cash-only account run through
+        # the same engine (same sale/purchase prices, costs, settlement and switch date), so it is net of the
+        # same frictions and never the actual return series of an instrument that did not yet exist.
+        cash_ref = cash_only.returns
+    else:
+        cash_ref = closes[cash_symbol].pct_change(fill_method=None)
+        cash_ref.iloc[0] = closes[cash_symbol].iloc[0] / opens[cash_symbol].iloc[0] - 1
 
     series = {"Strategy": result.returns}
     for mode in SETTLEMENT_ORDER:
         if mode != settlement:
             series[f"Strategy ({mode} settlement)"] = runs[mode].returns
-    series[f"{cash_symbol} (cash sleeve)"] = cash_only.returns
+    series[f"{cash_lbl} (cash sleeve)"] = cash_only.returns
     if bench:
         series[bench] = twp.buy_and_hold_returns(data[bench]["Open"].reindex(sessions),
                                                  data[bench]["Close"].reindex(sessions), bench_cost)
@@ -519,7 +594,8 @@ def run_target_weight_backtest(config: dict, run_dir: str, run_id: str, fetcher)
                                                                  risk_free_rate=rf)
         led = result.ledger[m]
         period_metrics[label]["Strategy"].update({
-            "mean_cash_sleeve_weight": float(led[f"{cash_symbol}_weight"].mean()),
+            "mean_cash_sleeve_weight": float(led["cash_sleeve_weight" if "cash_transition" in common
+                                                 else f"{cash_symbol}_weight"].mean()),
             "mean_unsettled_weight": float(led["unsettled_weight"].mean()),
             "unfilled_target_days": int(led["target_unfilled_at_open"].sum()),
             "unfilled_product_days": int(led["product_unfilled_at_open"].sum()),
@@ -561,7 +637,14 @@ def run_target_weight_backtest(config: dict, run_dir: str, run_id: str, fetcher)
         "portfolio": entry["portfolio_name"],
         "description": entry.get("description", ""),
         "symbols": list(entry["symbols"]),
-        "cash_symbol": cash_symbol,
+        "cash_symbol": cash_lbl,
+        "cash_sleeve": ({"initial": entry["cash_symbol"], "transition_to": transition[0],
+                         "sleeves_used": [cash_symbol] + ([transition[0]] if "cash_transition" in common else []),
+                         "effective_date_requested": transition[1],
+                         "switched_in_run": "cash_transition" in common,
+                         "first_session_on_new_sleeve": (str(ledger.index[ledger["cash_sleeve"] == transition[0]][0].date())
+                                                         if "cash_transition" in common else None)}
+                        if transition else {"initial": cash_symbol, "sleeves_used": [cash_symbol]}),
         "signal_symbols": dict(entry["signal_symbols"]),
         "exposure": entry["exposure"],
         "cost_bps": cost_bps,
@@ -654,7 +737,7 @@ def run_target_weight_backtest(config: dict, run_dir: str, run_id: str, fetcher)
 
     _write_verdict(run_dir, run_id, summary, ledger["nav"], daily)
     logger.info(f"  Strategy  CAGR {s['cagr']:+.2%}  MaxDD {s['max_drawdown']:.2%}  "
-                f"Sharpe vs {cash_symbol} {s.get('sharpe_cash_reference') or float('nan'):.3f}")
+                f"Sharpe vs {cash_lbl} {s.get('sharpe_cash_reference') or float('nan'):.3f}")
     for col in daily.columns[1:]:
         logger.info(f"  {col:<28} CAGR {full[col]['cagr']:+.2%}  MaxDD {full[col]['max_drawdown']:.2%}")
     logger.info(f"  Artifacts: {art_dir}")

@@ -432,6 +432,7 @@ def register_target_weight(
     report_periods: dict | None = None,
     description: str = "",
     valid_from: tuple[str, str] | None = None,
+    cash_transition: tuple[str, str] | None = None,
 ) -> Callable:
     """Register a fully funded **target-weight** portfolio plugin (issue #487).
 
@@ -462,6 +463,11 @@ def register_target_weight(
     valid_from : ``(date, reason)``; the runner refuses a ``start_date`` before
         *date* (e.g. a product whose leverage, and so its ``exposure``
         coefficient, changed on that date)
+    cash_transition : ``(new_cash_symbol, effective_date)``; the idle-cash sleeve
+        is ``cash_symbol`` until the first session on/after *effective_date*
+        and *new_cash_symbol* afterwards, switched with real sales, purchases,
+        costs and settlement (``simulate_target_weights(cash_transition=...)``).
+        The new symbol needs no data before the effective date.
     """
     def decorator(fn: Callable) -> Callable:
         _REGISTRY[name] = {
@@ -481,6 +487,7 @@ def register_target_weight(
             "description":    description,
             "name":           name,
             "valid_from":     None if valid_from is None else (str(valid_from[0]), str(valid_from[1])),
+            "cash_transition": None if cash_transition is None else (str(cash_transition[0]), str(cash_transition[1])),
         }
         return fn
 

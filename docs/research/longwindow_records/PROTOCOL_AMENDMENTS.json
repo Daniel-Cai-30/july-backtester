@@ -1,0 +1,11 @@
+[
+ {
+  "id": 1,
+  "date": "2026-12-16",
+  "scope": "audit script only (scripts/dip_longwindow_audit.py); no trading rule, cost, data, selection rule or engine change",
+  "reason": "On the real 2005-2014 selection runs the audit check 'no artificial NAV jump' (|whole-NAV change on the switch session| < 0.5%) failed in all five runs because it also captured the held risk ETF's own move (+0.55% and +1.28%). The check was mis-specified. It was found from audit FAILs; no selection score or performance figure had been looked at.",
+  "change": "replaced by an exact identity (cash-leg P&L + costs = SHY shares x (sale open - prior close)); strictly tighter",
+  "original_audit_sha256": "892c17ca70cdb319ae82c0a2c05e1418d543006d8fa18cce93aa8ea4cd81f4d6",
+  "original_freeze_file": "PROTOCOL_FREEZE_original.json"
+ }
+]

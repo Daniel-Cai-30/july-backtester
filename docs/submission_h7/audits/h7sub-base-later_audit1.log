@@ -1,0 +1,109 @@
+====================================================================================================
+AUDIT of output/runs/h7sub-base-later_2026-12-23_12-39-25   (headline settlement mode: gfv_aware)
+====================================================================================================
+[PASS] signals: entry dates and ETFs match an independent re-derivation   (206 independent vs 206 plugin)
+[PASS] signals: exit-signal dates match   (205 vs 205)
+[PASS] signals: blocked-entry dates (old shares still held) match, using the ledger's actual shares   (0 vs 0)
+[PASS] signals: dip_score matches to 1e-9   (max diff 4.57e-14)
+[PASS] every signal that could fill has a BUY fill   (0 missed of 206)
+[PASS] BUY executes at the NEXT session's open (the signal close is never the fill)
+[PASS] no BUY price equals the signal-date close (would indicate same-bar fill)   (0 coincidences)
+[PASS] entry sized at 50% of account equity at the fill open, after this trade's own costs (tolerance 1e-5 scaled with the run's ETF cost bps; an entry between the SHY sale and its settlement may fall short by at most 0.5 x the deferred BIL fee x 0.5)   (min 0.499997 max 0.500000; entries in the switch gap: 0)
+[PASS] SELL price equals that session's open
+[PASS] no trade is held through more than 5 session closes unless its exit was delayed by locked shares (those delays are verified by the next checks)   (max closes held among undelayed trades 5; 0 delayed exits (max 5 closes held))
+[PASS] never more than one risk ETF held at any close   (max 1)
+[PASS] share count is constant from fill to first sale (no top-ups, trims, rebalancing)   (0 changes)
+[PASS] exactly one risk BUY per trade   (205 buys vs 205 trades)
+[PASS] no new entry fills on/before the previous position is fully sold   (0 overlaps at [])
+[PASS] every delayed/split exit is explained by shares locked by unsettled funding (sold exactly the unlocked part at the intended open)   (0 of 0 explained; unexplained: [])
+[PASS] every fill cost equals notional x the run's registered bps ({'DIA': 5.0, 'IWM': 5.0, 'QQQ': 5.0, 'SHY': 2.0, 'BIL': 2.0}), charged once
+[PASS] fill costs sum to the ledger's cost column   (fills 17050.53 ledger 17050.53)
+[PASS] cash sleeve bought with SETTLED cash only, and with all of it: independent replay (previous close cash + proceeds settling that day - receivables already spent by earlier gfv risk buys - settled cash used by risk buys) equals each park purchase   (max |spent - available| / capital = 1.46e-16 over 162 purchase sessions)
+[PASS] BIL: zero shares on every session without a BIL price (no price invented)   (0 sessions without a price)
+[PASS] NAV = shares x close + cash + unsettled every session   (max rel err 4.44e-16)
+[PASS] cash never negative; no shorting
+[PASS] SELL proceeds settle >= the dated rule (T+2 before 2024-05-28, T+1 from it; +holidays)   (lags before the rule change [2, 3], from it [1, 2]; sales 397; 0 sale(s) settle after the endpoint and are not checked (no later data used))
+[PASS] no sale of shares still locked by unsettled funding (no good-faith violation)   (0)
+[PASS] distributions: prices are Yahoo total-return (frozen manifest / live yahoo); engine adds no cash interest   (price_basis=as_supplied; Yahoo Finance via yfinance, auto_adjust=True (splits + distributions: total return); OHLC all adjusted)
+[PASS] strategy CAGR/maxDD match the engine's metrics.json   (0.055476 vs 0.055476)
+[PASS] cash benchmark: independent SHY/BIL account (actual opens, costs, settlement lag) equals the engine's cash-only series   (0.018432 vs 0.018432)
+[PASS] SPY maxDD matches the engine's SPY buy-and-hold   (-0.337173 vs -0.337173)
+----------------------------------------------------------------------------------------------------
+{
+ "settlement_mode": "gfv_aware",
+ "sessions": 2766,
+ "first_session": "2015-01-02",
+ "last_session": "2025-12-31",
+ "strategy_cagr": 0.055476395239822285,
+ "cash_cagr": 0.01843243226714919,
+ "diff_pp": 3.7043962972673095,
+ "cash_maxdd": -0.0020848559047453863,
+ "sleeves": [
+  "BIL"
+ ],
+ "cash_sleeve_info": {
+  "initial": "SHY",
+  "transition_to": "BIL",
+  "sleeves_used": [
+   "BIL"
+  ],
+  "effective_date_requested": "2007-06-27",
+  "switched_in_run": false,
+  "first_session_on_new_sleeve": null
+ },
+ "strategy_maxdd": -0.14598842927089173,
+ "spy_maxdd": -0.33717275321149753,
+ "spy_maxdd_no_entry_cost": -0.33717275321149753,
+ "spy_cagr": 0.13402776003981387,
+ "trades_signalled": 206,
+ "trades_closed": 205,
+ "open_at_end": 0,
+ "avg_win_usd": 1656.7151539352194,
+ "avg_win_pct": 0.026053910860107103,
+ "avg_loss_usd": -1599.129741757845,
+ "avg_loss_pct": -0.024923496648044833,
+ "win_rate": 0.5853658536585366,
+ "n_wins": 120,
+ "n_losses": 85,
+ "total_costs_all": 17050.53043563452,
+ "total_costs_etf": 13177.610083198773,
+ "total_costs_cash": 3872.920352435744,
+ "avg_pct_in_risk_etfs_all_sessions": 0.18555212471245827,
+ "avg_pct_in_risk_etfs_when_holding": 0.5007191970289362,
+ "pct_sessions_holding": 0.3705712219812003,
+ "final_nav": 180873.7232268087,
+ "deviations": {
+  "delayed_exits": 0,
+  "split_exits": 0,
+  "overlaps": 0,
+  "entries_missed": 0
+ }
+}
+engine CAGR by series: {'Strategy': 0.05548, 'Strategy (settled_only settlement)': 0.04903, 'Strategy (immediate settlement)': 0.05548, 'BIL (cash sleeve)': 0.01843, 'SPY': 0.13403}
+----------------------------------------------------------------------------------------------------
+FIVE EXAMPLE TRADES (evenly spaced through the clean trades; costs = ETF entry + exit only)
+
+  signal 2015-01-05  QQQ  3-day return -2.77%  dip_score -1.510
+    entry  2015-01-06 @ 93.2147   account value at fill open $99,945.02   invested $49,972.51 (50.0000% of account)   shares 536.1011
+    exit   2015-01-13 @ 94.0957   reason: 5-session max  (signal 2015-01-12, holding day 5)
+    gross $+472.29   costs $50.21   net $+422.08 (+0.844%)
+
+  signal 2018-06-21  DIA  3-day return -2.09%  dip_score -1.571
+    entry  2018-06-22 @ 210.4755   account value at fill open $109,276.22   invested $54,638.11 (50.0000% of account)   shares 259.5937
+    exit   2018-06-29 @ 208.3873   reason: 5-session max  (signal 2018-06-28, holding day 5)
+    gross $-542.08   costs $54.37   net $-596.45 (-1.091%)
+
+  signal 2021-05-04  QQQ  3-day return -2.96%  dip_score -1.830
+    entry  2021-05-05 @ 321.7362   account value at fill open $136,551.08   invested $68,275.54 (50.0000% of account)   shares 212.2097
+    exit   2021-05-12 @ 310.0966   reason: 5-session max  (signal 2021-05-11, holding day 5)
+    gross $-2,470.03   costs $67.04   net $-2,537.07 (-3.714%)
+
+  signal 2023-04-05  IWM  3-day return -2.67%  dip_score -0.899
+    entry  2023-04-06 @ 166.1101   account value at fill open $135,875.64   invested $67,937.82 (50.0000% of account)   shares 408.9926
+    exit   2023-04-14 @ 170.5181   reason: 5-session max  (signal 2023-04-13, holding day 5)
+    gross $+1,802.85   costs $68.84   net $+1,734.01 (+2.551%)
+
+  signal 2025-12-15  QQQ  3-day return -2.72%  dip_score -1.450
+    entry  2025-12-16 @ 605.4154   account value at fill open $179,173.85   invested $89,586.92 (50.0000% of account)   shares 147.9760
+    exit   2025-12-23 @ 616.1017   reason: 5-session max  (signal 2025-12-22, holding day 5)
+    gross $+1,581.31   costs $90.38   net $+1,490.94 (+1.663%)

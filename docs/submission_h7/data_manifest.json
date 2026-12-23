@@ -1,0 +1,50 @@
+{
+ "source": "Yahoo Finance via yfinance, auto_adjust=True (splits + distributions: total return); OHLC all adjusted",
+ "yfinance_version": "0.2.65",
+ "pandas_version": "2.2.3",
+ "python": "3.12.9",
+ "downloaded_utc": "2026-12-17 02:49:13",
+ "window": [
+  "2003-01-01",
+  "2025-12-31"
+ ],
+ "files": {
+  "QQQ": {
+   "rows": 5787,
+   "first": "2003-01-02",
+   "last": "2025-12-31",
+   "sha256": "d78d0ca294dc18aca3a4ccb1a2aa90c2610233f7bb7a49cd15f751b0a23b3bf3"
+  },
+  "IWM": {
+   "rows": 5787,
+   "first": "2003-01-02",
+   "last": "2025-12-31",
+   "sha256": "bbcc81671dc3800dfe8603167a49688abc6e95405e1b45d61175e5a6cc28011a"
+  },
+  "DIA": {
+   "rows": 5787,
+   "first": "2003-01-02",
+   "last": "2025-12-31",
+   "sha256": "a0f42192075cf0bea3de075dad51afcfa8bf9bc86b59f0db469509983694f564"
+  },
+  "SPY": {
+   "rows": 5787,
+   "first": "2003-01-02",
+   "last": "2025-12-31",
+   "sha256": "2892e414fce222f63558cf771226a6a9406e1696700d3443bf95e796da3cde7a"
+  },
+  "SHY": {
+   "rows": 5787,
+   "first": "2003-01-02",
+   "last": "2025-12-31",
+   "sha256": "b26c55e1e309d157c522afaa87a454488cd0aaf1cf487b8d375c718e2204fcfd"
+  },
+  "BIL": {
+   "rows": 4679,
+   "first": "2007-05-30",
+   "last": "2025-12-31",
+   "sha256": "01865d74b7c94d9c2f6bce2ad6efb10bac983129ba0e480eef430410cb88bc5d"
+  }
+ },
+ "purpose": "later evaluation 2015-2025, full-period 2005-2025"
+}
